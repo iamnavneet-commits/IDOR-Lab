@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb">
+        <span>Portal</span> / <span>Home</span>
+    </div>
+    <div class="page-title">Welcome back, Sara</div>
+    <div class="page-subtitle">Tuesday, 10 June 2025 · Gulf Standard Time (GST+4)</div>
+</div>
+
+<div class="alert alert-warning" style="margin-bottom: 24px;">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L0 15h16L8 1zm0 3l5.5 10H2.5L8 4zm-1 3v3h2V7H7zm0 4v2h2v-2H7z"/></svg>
+    <div>
+        <strong>Security Notice:</strong> You are logged in as <strong>Sara Al Mansoori</strong> (Access Level: L1). Some sections are restricted to higher access levels. Contact IT to request elevated permissions.
+    </div>
+</div>
+
+<div class="grid-3" style="margin-bottom: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Session Info</span>
+            <span class="card-badge badge-green">ACTIVE</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 2;">
+            <div>Employee ID: <span class="mono" style="color:var(--text);">EMP-0002</span></div>
+            <div>Access Level: <span class="mono" style="color:var(--accent);">L1</span></div>
+            <div>Department: <span style="color:var(--text);">Security Operations</span></div>
+            <div>Session Token: <span class="mono" style="color:var(--text-muted);">sess_8f2k...91ab</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Open Tickets</span>
+            <span class="card-badge badge-yellow">2 PENDING</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 2.2;">
+            <div style="display:flex; justify-content:space-between;"><span>SIEM Alert Triage</span><span class="card-badge badge-yellow">IN PROGRESS</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Access Review Q2</span><span class="card-badge badge-blue">OPEN</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">System Status</span>
+            <span class="card-badge badge-green">ALL CLEAR</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 2.2;">
+            <div style="display:flex; justify-content:space-between;"><span>API Gateway</span><span style="color:var(--green);">● Online</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Auth Service</span><span style="color:var(--green);">● Online</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Employee DB</span><span style="color:var(--green);">● Online</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+    <div class="card-header">
+        <span class="card-title">Employee Directory API</span>
+        <span class="card-badge badge-blue">REST · JSON</span>
+    </div>
+    <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+        Use the internal API to fetch employee records by ID. You currently have access to your own profile (ID: 2).
+    </div>
+    <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-dim);">
+        <span style="color:var(--text-muted);">GET</span> <span style="color:var(--accent);">/api/employee/<span style="color:var(--yellow);">{employee_id}</span></span>
+        <br><br>
+        <span style="color:var(--text-muted);"># Try fetching your own profile:</span><br>
+        <span style="color:var(--green);">curl</span> http://localhost:8080/api/employee/<span style="color:var(--yellow);">2</span>
+    </div>
+
+    <div style="margin-top: 14px; display: flex; gap: 10px; align-items: center;">
+        <input id="empId" type="number" value="2" min="1" max="10"
+            style="width: 80px; padding: 7px 10px; background: var(--bg); border: 1px solid var(--border-light); border-radius: 6px; color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 13px; outline: none;">
+        <button onclick="fetchEmployee()"
+            style="padding: 7px 16px; background: var(--accent); color: white; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif;">
+            Fetch Record
+        </button>
+        <span id="fetch-hint" style="font-size: 11px; color: var(--text-muted);"></span>
+    </div>
+
+    <div id="result-box" style="display:none; margin-top: 14px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.8; white-space: pre-wrap; word-break: break-all;"></div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Recent Activity</span>
+    </div>
+    <div style="font-size: 12px; color: var(--text-muted); line-height: 2.2;">
+        <div style="display:flex; gap:16px; padding: 6px 0; border-bottom: 1px solid var(--border);">
+            <span class="mono" style="color:var(--text-muted); min-width:140px;">2025-06-10 08:14</span>
+            <span style="color:var(--text);">Login from 192.168.1.42 · Dubai, UAE</span>
+        </div>
+        <div style="display:flex; gap:16px; padding: 6px 0; border-bottom: 1px solid var(--border);">
+            <span class="mono" style="color:var(--text-muted); min-width:140px;">2025-06-09 17:33</span>
+            <span style="color:var(--text);">Accessed /api/employee/2 · Profile fetch</span>
+        </div>
+        <div style="display:flex; gap:16px; padding: 6px 0;">
+            <span class="mono" style="color:var(--text-muted); min-width:140px;">2025-06-09 09:01</span>
+            <span style="color:var(--text);">Password changed successfully</span>
+        </div>
+    </div>
+</div>
+
+<script>
+async function fetchEmployee() {
+    const id = document.getElementById('empId').value;
+    const hint = document.getElementById('fetch-hint');
+    const box = document.getElementById('result-box');
+
+    hint.textContent = 'Fetching...';
+    box.style.display = 'none';
+
+    try {
+        const res = await fetch(`/api/employee/${id}`);
+        const data = await res.json();
+
+        box.style.display = 'block';
+
+        if (data.flag) {
+            box.style.borderColor = '#ef4444';
+            box.style.color = '#ef4444';
+            hint.textContent = '⚠ Unauthorized data exposed!';
+            hint.style.color = '#ef4444';
+        } else if (data.error) {
+            box.style.borderColor = 'var(--border)';
+            box.style.color = 'var(--text-muted)';
+            hint.textContent = 'Not found.';
+            hint.style.color = 'var(--text-muted)';
+        } else {
+            box.style.borderColor = 'var(--border)';
+            box.style.color = 'var(--text-dim)';
+            hint.textContent = 'Record fetched.';
+            hint.style.color = 'var(--green)';
+        }
+
+        box.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+        hint.textContent = 'Request failed.';
+    }
+}
+</script>
+{% endblock %}
+

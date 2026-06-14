@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block nav_dash %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb">
+        <span>Portal</span> / <span>My Tasks</span>
+    </div>
+    <div class="page-title">My Tasks</div>
+    <div class="page-subtitle">Your active assignments and pending actions</div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Active Assignments</span>
+        <span class="card-badge badge-yellow">2 OPEN</span>
+    </div>
+    <div style="font-size: 13px; color: var(--text-muted);">
+        <div style="display:grid; grid-template-columns: 120px 1fr 120px 100px; gap: 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); padding: 8px 0; border-bottom: 1px solid var(--border); margin-bottom: 8px;">
+            <span>Ticket ID</span><span>Description</span><span>Due Date</span><span>Status</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 120px 1fr 120px 100px; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items:center;">
+            <span class="mono" style="color:var(--accent);">SOC-2025-041</span>
+            <span style="color:var(--text);">SIEM Alert Triage — Anomalous login pattern detected from 10.0.0.44</span>
+            <span>12 Jun 2025</span>
+            <span class="card-badge badge-yellow">IN PROGRESS</span>
+        </div>
+        <div style="display:grid; grid-template-columns: 120px 1fr 120px 100px; gap: 10px; padding: 10px 0; align-items:center;">
+            <span class="mono" style="color:var(--accent);">SEC-2025-018</span>
+            <span style="color:var(--text);">Q2 Access Review — Validate L1 employee permissions against current role matrix</span>
+            <span>20 Jun 2025</span>
+            <span class="card-badge badge-blue">OPEN</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

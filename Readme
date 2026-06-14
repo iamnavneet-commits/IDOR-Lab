@@ -1,0 +1,73 @@
+# NexaCorp Employee Portal — CTF Lab
+
+A vulnerable-by-design web application built for cybersecurity training and CTF challenge demonstration.
+
+## Vulnerability
+
+**IDOR — Insecure Direct Object Reference (CWE-639)**
+
+The `/api/employee/{id}` endpoint returns employee records based on a user-supplied ID with no authorization check. An authenticated user (Sara, ID: 2) can access any other employee's record — including the System Administrator's credentials, salary, SSH key location, and CTF flag — by simply changing the ID in the URL.
+
+This mirrors a real-world IDOR pattern found in production applications.
+
+## Challenge
+
+You are logged in as **Sara Al Mansoori** (Employee ID: 2, Access Level: L1).
+
+Find the flag hidden in another employee's record.
+
+## Setup
+
+```bash
+git clone https://github.com/YOUR_USERNAME/nexacorp-idor-lab
+cd nexacorp-idor-lab
+docker-compose up --build
+```
+
+Visit: `http://localhost:8080`
+
+## Flag
+
+`CTF{IDOR_unauthenticated_object_reference_CVE_style}`
+
+## Solution
+
+```bash
+curl http://localhost:8080/api/employee/1
+```
+
+Or use the built-in API tester on the dashboard — change the Employee ID from `2` to `1`.
+
+## Writeup
+
+### Reconnaissance
+The app exposes an API endpoint: `GET /api/employee/{id}`
+
+The logged-in user is Employee ID 2. The endpoint takes a numeric ID directly from the URL with no session validation.
+
+### Exploitation
+By iterating the ID parameter (1, 2, 3...), an attacker can enumerate all employee records without any authorization check.
+
+Employee ID 1 returns the System Administrator's full record including salary, access level, SSH key location, and the flag.
+
+### Impact
+- Full exposure of all employee PII, salaries, and access levels
+- No authentication required on the endpoint
+- Trivially exploitable with a browser or curl
+
+### Remediation
+- Validate that the requesting user's session matches the requested resource ID
+- Implement server-side authorization checks on every object reference
+- Use indirect reference maps or UUIDs instead of sequential integers
+- Log and alert on cross-user data access patterns
+
+## Tools Used
+
+- Python / Flask
+- Docker / Docker Compose
+- Burp Suite (for interception demo)
+
+## Author
+
+Navneet Shende — [LinkedIn](https://www.linkedin.com/in/navneet-s-2a69a91a9/) · [Portfolio](https://iamnavneet-commits.github.io/portfolio.github.io/)
+

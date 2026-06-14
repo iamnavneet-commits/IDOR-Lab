@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaCorp — Employee Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #0d0f14;
+            --surface: #13161d;
+            --surface2: #1a1e28;
+            --border: #1f2433;
+            --border-light: #2a3045;
+            --accent: #3b82f6;
+            --accent-dim: rgba(59,130,246,0.12);
+            --accent-glow: rgba(59,130,246,0.25);
+            --green: #22c55e;
+            --green-dim: rgba(34,197,94,0.12);
+            --red: #ef4444;
+            --red-dim: rgba(239,68,68,0.12);
+            --yellow: #f59e0b;
+            --yellow-dim: rgba(245,158,11,0.12);
+            --text: #e2e8f0;
+            --text-muted: #64748b;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg { width: 16px; height: 16px; fill: white; }
+
+        .logo-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .logo-text span { color: var(--accent); }
+
+        .topbar-divider {
+            width: 1px;
+            height: 20px;
+            background: var(--border-light);
+        }
+
+        .topbar-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px 4px 4px;
+            background: var(--surface2);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+        }
+
+        .avatar {
+            width: 26px;
+            height: 26px;
+            background: var(--accent-dim);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .user-chip-name {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-dim);
+        }
+
+        .access-tag {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(34,197,94,0.2);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* LAYOUT */
+        .layout {
+            display: flex;
+            flex: 1;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            background: var(--surface);
+            border-right: 1px solid var(--border);
+            padding: 20px 0;
+            flex-shrink: 0;
+            min-height: calc(100vh - 56px);
+        }
+
+        .nav-section {
+            padding: 0 12px;
+            margin-bottom: 24px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 0 8px;
+            margin-bottom: 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.15s;
+            margin-bottom: 2px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--accent-dim);
+            color: var(--accent);
+        }
+
+        .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+        .nav-item.locked { opacity: 0.4; cursor: not-allowed; }
+
+        .lock-icon {
+            margin-left: auto;
+            width: 12px;
+            height: 12px;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            padding: 28px 32px;
+            overflow-x: hidden;
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .breadcrumb span { color: var(--text-dim); }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.5px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .card-badge {
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .badge-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(59,130,246,0.2); }
+        .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+        .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+        .badge-yellow { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(245,158,11,0.2); }
+
+        /* GRID */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+        /* ALERT */
+        .alert {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .alert-warning {
+            background: var(--yellow-dim);
+            border: 1px solid rgba(245,158,11,0.25);
+            color: var(--yellow);
+        }
+
+        .alert svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+
+        /* MONO */
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 12px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .footer-version {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="/" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 16 16"><path d="M8 1L1 4v4c0 4 3.5 7 7 7s7-3 7-7V4L8 1z"/></svg>
+                </div>
+                <span class="logo-text">Nexa<span>Corp</span></span>
+            </a>
+            <div class="topbar-divider"></div>
+            <span class="topbar-subtitle">Employee Portal</span>
+        </div>
+        <div class="topbar-right">
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                Systems Operational
+            </div>
+            <div class="user-chip">
+                <div class="avatar">SA</div>
+                <span class="user-chip-name">Sara Al Mansoori</span>
+                <span class="access-tag">L1</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-label">Navigation</div>
+                <a href="/" class="nav-item {% block nav_home %}{% endblock %}">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z"/></svg>
+                    Dashboard
+                </a>
+                <a href="/profile" class="nav-item {% block nav_profile %}{% endblock %}">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="5" r="3"/><path d="M1 14c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg>
+                    My Profile
+                </a>
+                <a href="/dashboard" class="nav-item {% block nav_dash %}{% endblock %}">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+                    My Tasks
+                </a>
+            </div>
+            <div class="nav-section">
+                <div class="nav-label">Admin</div>
+                <a class="nav-item locked">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 7V5a5 5 0 0110 0v2h1a1 1 0 011 1v6a1 1 0 01-1 1H2a1 1 0 01-1-1V8a1 1 0 011-1h1zm2 0h6V5a3 3 0 00-6 0v2z"/></svg>
+                    Employee Records
+                    <svg class="lock-icon" viewBox="0 0 12 12" fill="currentColor"><path d="M2 5V4a4 4 0 018 0v1h.5a.5.5 0 01.5.5v5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-5A.5.5 0 011.5 5H2zm2 0h4V4a2 2 0 00-4 0v1z"/></svg>
+                </a>
+                <a class="nav-item locked">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 2a5 5 0 110 10A5 5 0 018 3zm0 2v4l3 1.5-.75 1.3L7 10V5h1z"/></svg>
+                    Audit Logs
+                    <svg class="lock-icon" viewBox="0 0 12 12" fill="currentColor"><path d="M2 5V4a4 4 0 018 0v1h.5a.5.5 0 01.5.5v5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-5A.5.5 0 011.5 5H2zm2 0h4V4a2 2 0 00-4 0v1z"/></svg>
+                </a>
+                <a class="nav-item locked">
+                    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M14 2H2a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1V3a1 1 0 00-1-1zM2 13V6h12v7H2zm0-8V3h12v2H2z"/></svg>
+                    Payroll
+                    <svg class="lock-icon" viewBox="0 0 12 12" fill="currentColor"><path d="M2 5V4a4 4 0 018 0v1h.5a.5.5 0 01.5.5v5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-5A.5.5 0 011.5 5H2zm2 0h4V4a2 2 0 00-4 0v1z"/></svg>
+                </a>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <footer>
+        <span class="footer-text">© 2025 NexaCorp Internal Systems. Unauthorized access is prohibited.</span>
+        <span class="footer-version">v2.4.1-stable</span>
+    </footer>
+</body>
+</html>

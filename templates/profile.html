@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block nav_profile %}active{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="breadcrumb">
+        <span>Portal</span> / <span>My Profile</span>
+    </div>
+    <div class="page-title">My Profile</div>
+    <div class="page-subtitle">View and manage your employee record</div>
+</div>
+
+<div class="grid-2" style="margin-bottom: 20px;">
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Personal Information</span>
+            <span class="card-badge badge-blue">EMP-0002</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 18px;">
+            <div style="width: 56px; height: 56px; background: var(--accent-dim); border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; color: var(--accent);">SA</div>
+            <div>
+                <div style="font-size: 16px; font-weight: 700; color: var(--text);">Sara Al Mansoori</div>
+                <div style="font-size: 12px; color: var(--text-muted);">Junior Analyst · Security Operations</div>
+            </div>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 2.2;">
+            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Email</span><span class="mono" style="color:var(--text);">sara.almansoori@nexacorp.internal</span></div>
+            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Department</span><span style="color:var(--text);">Security Operations</span></div>
+            <div style="display:flex; justify-content:space-between; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Access Level</span><span class="card-badge badge-green">L1</span></div>
+            <div style="display:flex; justify-content:space-between; padding: 4px 0;"><span>NDA Status</span><span style="color:var(--green);">✓ Signed</span></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <span class="card-title">Security Settings</span>
+        </div>
+        <div style="font-size: 12px; color: var(--text-muted); line-height: 2.6;">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Two-Factor Auth</span><span style="color:var(--green);">● Enabled</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Last Password Change</span><span style="color:var(--text);">9 Jun 2025</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid var(--border); padding: 4px 0;"><span>Active Sessions</span><span style="color:var(--text);">1</span></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; padding: 4px 0;"><span>API Access</span><span style="color:var(--yellow);">Read Only</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <span class="card-title">Your API Record</span>
+        <span class="card-badge badge-blue">GET /api/employee/2</span>
+    </div>
+    <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-dim); line-height: 1.8;">
+{
+  "id": "2",
+  "name": "Sara Al Mansoori",
+  "role": "Junior Analyst",
+  "department": "Security Operations",
+  "email": "sara.almansoori@nexacorp.internal",
+  "salary": "AED 9,200/month",
+  "access_level": "L1",
+  "nda_signed": true,
+  "notes": "New hire. Limited dashboard access only."
+}
+    </div>
+</div>
+{% endblock %}
